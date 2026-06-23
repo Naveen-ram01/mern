@@ -1,0 +1,2 @@
+import { useState } from 'react'; import { useAuth } from './context/AuthContext'; import Navbar from './components/Navbar'; import Dashboard from './pages/Dashboard'; import Login from './pages/Login'; import Register from './pages/Register';
+export default function App(){ const { user }=useAuth(); const [page,setPage]=useState('login'); return <><Navbar />{user?<Dashboard/>:<div className="center">{page==='login'?<Login goRegister={()=>setPage('register')}/>:<Register goLogin={()=>setPage('login')}/>}</div>}</>; }
